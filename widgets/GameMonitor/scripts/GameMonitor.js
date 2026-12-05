@@ -15,20 +15,28 @@ var SAMPLE_MS = 1000;          // one graph point per second
 var SENSOR_POLL_MS = 5000;     // safety re-read in case value signals are sparse
 var PLUGIN_TIMEOUT_MS = 8000;  // after this, a missing plugin is an error
 
+// type = the sensor type this slot expects. A selected sensor of another type is
+// ignored (iCUE's default lookup falls back to *any* sensor when none matches,
+// e.g. a PC without an AIO pump would otherwise show some random value as "Pump").
 var METRICS = [
-  { key: 'cpuTemp', prop: 'cpuTempSensor', kind: 'temp' },
-  { key: 'cpuLoad', prop: 'cpuLoadSensor', kind: 'pct' },
-  { key: 'ram',     prop: 'ramSensor',     kind: 'pct' },
-  { key: 'gpuTemp', prop: 'gpuTempSensor', kind: 'temp' },
-  { key: 'gpuLoad', prop: 'gpuLoadSensor', kind: 'pct' },
-  { key: 'vram',    prop: 'vramSensor',    kind: 'pct' }
+  { key: 'cpuTemp',  prop: 'cpuTempSensor',  kind: 'temp',  type: 'temperature' },
+  { key: 'cpuLoad',  prop: 'cpuLoadSensor',  kind: 'pct',   type: 'load' },
+  { key: 'cpuPower', prop: 'cpuPowerSensor', kind: 'power', type: 'power' },
+  { key: 'ram',      prop: 'ramSensor',      kind: 'pct',   type: 'load' },
+  { key: 'gpuTemp',  prop: 'gpuTempSensor',  kind: 'temp',  type: 'temperature' },
+  { key: 'gpuLoad',  prop: 'gpuLoadSensor',  kind: 'pct',   type: 'load' },
+  { key: 'gpuPower', prop: 'gpuPowerSensor', kind: 'power', type: 'power' },
+  { key: 'vram',     prop: 'vramSensor',     kind: 'pct',   type: 'load' },
+  { key: 'fan',      prop: 'fanSensor',      kind: 'rpm',   type: 'fan' },
+  { key: 'pump',     prop: 'pumpSensor',     kind: 'rpm',   type: 'pump' }
 ];
 METRICS.forEach(function (m) {
   m.sensorId = '';
   m.value = null;
   m.units = '';
+  m.mismatch = false;
   m.history = [];
-  m.row = document.querySelector('.metric[data-metric="' + m.key + '"]');
+  m.row = document.querySelector('[data-metric="' + m.key + '"]');
   m.valueEl = m.row.querySelector('.metric-value');
   m.canvas = m.row.querySelector('canvas');
 });
@@ -158,8 +166,9 @@ function syncSensorSelection() {
     m.sensorId = id;
     m.value = null;
     m.units = '';
+    m.mismatch = false;
     m.history = [];
-    if (id && sensorsReady) readSensor(m, true);
+    if (id && sensorsReady) { readSensor(m, true); checkType(m); }
   });
 }
 
@@ -174,6 +183,14 @@ function readSensor(m, withUnits) {
       if (m.sensorId === id) m.units = String(u || '');
     }).catch(function () {});
   }
+}
+
+function checkType(m) {
+  var id = m.sensorId;
+  if (!sensorsRequest || !id) return;
+  sensorsRequest('getSensorType', id).then(function (t) {
+    if (m.sensorId === id && t) m.mismatch = String(t) !== m.type;
+  }).catch(function () {});
 }
 
 function parseSensorValue(val) {
@@ -239,13 +256,19 @@ function onFpsReady() {
 // ---------------------------------------------------------------------------
 // Rendering
 // ---------------------------------------------------------------------------
+function hasSensor(m) {
+  return demoMode || (!!m.sensorId && !m.mismatch);
+}
+
 function formatMetric(m) {
-  if (m.value === null) return '--';
+  if (m.value === null || !hasSensor(m)) return '--';
   var u = m.units;
   if (m.kind === 'temp') {
     var unit = (u === 'C' || u === 'F') ? '°' + u : (u || '°C');
     return Math.round(m.value) + unit;
   }
+  if (m.kind === 'power') return Math.round(m.value) + ' ' + (u || 'W');
+  if (m.kind === 'rpm') return Math.round(m.value).toLocaleString('en-US') + ' ' + (u || 'RPM');
   if (!u || u === '%') return Math.round(m.value) + '%';
   // Non-percentage memory sensors (e.g. MB): show compactly.
   if (/^MB$/i.test(u) && m.value >= 1024) return (m.value / 1024).toFixed(1) + ' GB';
@@ -254,15 +277,16 @@ function formatMetric(m) {
 
 function rangeFor(m) {
   if (m.kind === 'pct' && (!m.units || m.units === '%')) return { min: 0, max: 100 };
+  if (m.kind === 'power') return { min: 0, max: null };
   return null; // auto
 }
 
 function render() {
   METRICS.forEach(function (m) {
     m.valueEl.textContent = formatMetric(m);
-    m.row.classList.toggle('no-sensor', !m.sensorId && !demoMode);
-    if (isVisible(m.canvas)) {
-      drawGraph(m.canvas, m.history, rangeFor(m), m.kind === 'temp' ? 20 : 10);
+    m.row.classList.toggle('no-sensor', !hasSensor(m));
+    if (m.canvas && isVisible(m.canvas)) {
+      drawGraph(m.canvas, hasSensor(m) ? m.history : [], rangeFor(m), m.kind === 'temp' ? 20 : (m.kind === 'power' ? 60 : 10));
     }
   });
 
@@ -331,7 +355,7 @@ function drawGraph(canvas, data, range, minSpan) {
   var span = hi - lo || 1;
   var n = historyLength();
   var step = w / Math.max(1, n - 1);
-  var lineW = Math.max(1.5, 2 * dpr);
+  var lineW = 1.5 * dpr;
   var top = lineW, usable = h - lineW * 2;
   var offset = n - data.length;
 
@@ -357,7 +381,7 @@ function drawGraph(canvas, data, range, minSpan) {
     s.forEach(function (p) { ctx.lineTo(p[0], p[1]); });
     ctx.lineTo(s[s.length - 1][0], h);
     ctx.closePath();
-    ctx.globalAlpha = 0.25;
+    ctx.globalAlpha = 0.18;
     ctx.fillStyle = grad;
     ctx.fill();
     ctx.globalAlpha = 1;
@@ -432,7 +456,7 @@ function startDemo() {
   demoMode = true;
   els.demoBadge.hidden = false;
   applyStyles();
-  var units = { cpuTemp: 'C', gpuTemp: 'C' };
+  var units = { cpuTemp: 'C', gpuTemp: 'C', cpuPower: 'W', gpuPower: 'W', fan: 'RPM', pump: 'RPM' };
   METRICS.forEach(function (m) { m.units = units[m.key] || '%'; });
   var hist = historyLength();
   for (var i = 0; i < hist; i++) { // pre-fill so graphs show immediately
@@ -448,9 +472,10 @@ function demoStep() {
   function wave(base, amp, speed, noise) { return base + amp * Math.sin(t / speed) + (Math.random() - 0.5) * noise; }
   var vals = {
     cpuTemp: wave(64, 6, 9, 2), cpuLoad: wave(45, 18, 6, 10), ram: wave(58, 3, 25, 1),
-    gpuTemp: wave(71, 5, 11, 1.5), gpuLoad: wave(88, 8, 5, 6), vram: wave(67, 4, 30, 1)
+    gpuTemp: wave(71, 5, 11, 1.5), gpuLoad: wave(88, 8, 5, 6), vram: wave(67, 4, 30, 1),
+    cpuPower: wave(85, 20, 6, 8), gpuPower: wave(290, 30, 5, 15), fan: wave(1240, 80, 12, 20), pump: wave(2800, 20, 20, 10)
   };
-  METRICS.forEach(function (m) { m.value = Math.max(0, Math.min(100, vals[m.key])); });
+  METRICS.forEach(function (m) { m.value = Math.max(0, m.kind === 'pct' || m.kind === 'temp' ? Math.min(100, vals[m.key]) : vals[m.key]); });
   fps.available = true;
   fps.process = 'Demo Game';
   fps.value = Math.round(wave(144, 18, 4, 14));

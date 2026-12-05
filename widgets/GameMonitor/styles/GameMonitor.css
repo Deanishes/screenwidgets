@@ -5,16 +5,17 @@
   --bg-opacity: 1;
 
   /* One baseline; every size below derives from it.
-     Medium horizontal (840x696) and Medium vertical (696x840) both give 6.96px. */
+     Medium horizontal (840x696) and Medium vertical (696x840) both give 6.96px.
+     Minimal look: small type, lots of air. max() keeps text readable on Small slots. */
   --layout-unit: 1vmin;
 
   --space-pad: calc(var(--layout-unit) * 4);
-  --space-gap: calc(var(--layout-unit) * 3);
-  --radius-card: calc(var(--layout-unit) * 3);
-  --font-hero: calc(var(--layout-unit) * 18);
-  --font-secondary: calc(var(--layout-unit) * 6);
-  --font-title: calc(var(--layout-unit) * 4);
-  --font-label: calc(var(--layout-unit) * 3.2);
+  --space-gap: calc(var(--layout-unit) * 2.4);
+  --radius-card: calc(var(--layout-unit) * 2);
+  --font-hero: calc(var(--layout-unit) * 10);
+  --font-secondary: max(13px, calc(var(--layout-unit) * 3.4));
+  --font-title: max(11px, calc(var(--layout-unit) * 2.1));
+  --font-label: max(11px, calc(var(--layout-unit) * 2));
 }
 
 html { overflow: hidden; }
@@ -62,17 +63,17 @@ body {
 
 /* ---------- FPS panel (hero) ---------- */
 .fps-panel {
-  flex: 0 0 38%;
+  flex: 0 0 24%;
   min-height: 0;
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: var(--space-gap);
+  gap: calc(var(--layout-unit) * 4);
 }
 
 .fps-readout {
   flex: 0 0 auto;
-  min-width: calc(var(--layout-unit) * 36);
+  min-width: calc(var(--layout-unit) * 24);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -80,7 +81,7 @@ body {
 
 .fps-label {
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
   color: var(--accent-color);
 }
 
@@ -89,23 +90,22 @@ body {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  margin-top: calc(var(--layout-unit) * 1.5);
+  margin: calc(var(--layout-unit) * 0.8) 0 calc(var(--layout-unit) * 0.6);
   white-space: nowrap;
 }
 
 .fps-stats {
-  opacity: 0.75;
+  opacity: 0.7;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  margin-top: calc(var(--layout-unit) * 1);
 }
 
 .fps-game {
-  opacity: 0.55;
+  opacity: 0.5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: calc(var(--layout-unit) * 40);
+  max-width: calc(var(--layout-unit) * 28);
 }
 
 .fps-graph { flex: 1 1 0; }
@@ -131,17 +131,17 @@ body {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--layout-unit) * 2.5) calc(var(--layout-unit) * 3);
+  padding: calc(var(--layout-unit) * 2) calc(var(--layout-unit) * 2.6);
   border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--text-color) 7%, transparent);
+  background: color-mix(in srgb, var(--text-color) 4%, transparent);
 }
 
 .card-title {
   font-size: var(--font-title);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  opacity: 0.85;
-  margin-bottom: calc(var(--layout-unit) * 1);
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+  margin-bottom: calc(var(--layout-unit) * 0.8);
 }
 
 .metric {
@@ -151,11 +151,11 @@ body {
   flex-direction: row;
   align-items: center;
   gap: calc(var(--layout-unit) * 2);
-  border-top: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--text-color) 7%, transparent);
 }
 
 .metric-text {
-  flex: 0 0 calc(var(--layout-unit) * 17);
+  flex: 0 0 calc(var(--layout-unit) * 13);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -163,7 +163,8 @@ body {
 
 .metric-label {
   font-size: var(--font-label);
-  opacity: 0.55;
+  letter-spacing: 0.05em;
+  opacity: 0.5;
   white-space: nowrap;
 }
 
@@ -171,11 +172,11 @@ body {
   font-size: var(--font-secondary);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1.05;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
-.metric.no-sensor .metric-value { opacity: 0.35; }
+.metric.no-sensor .metric-value { opacity: 0.3; }
 
 .graph {
   position: relative;
@@ -183,7 +184,7 @@ body {
   min-width: 0;
   align-self: stretch;
 }
-.metric .graph { margin: calc(var(--layout-unit) * 1.2) 0; }
+.metric .graph { margin: calc(var(--layout-unit) * 1.4) 0; }
 .graph canvas {
   position: absolute;
   inset: 0;
@@ -191,6 +192,23 @@ body {
   height: 100%;
   display: block;
 }
+
+/* ---------- Cooling strip ---------- */
+.cooling-strip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: calc(var(--layout-unit) * 5);
+  padding: 0 calc(var(--layout-unit) * 0.4);
+}
+.strip-item {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--layout-unit) * 1.2);
+}
+.strip-item .metric-value { font-size: var(--font-label); }
+/* Readings with no matching sensor (e.g. no AIO pump) disappear. */
+.strip-item.no-sensor { display: none; }
 
 /* ---------- States ---------- */
 .state-overlay {
@@ -202,7 +220,7 @@ body {
   justify-content: center;
   text-align: center;
   padding: 0 calc(var(--layout-unit) * 8);
-  font-size: calc(var(--layout-unit) * 4.5);
+  font-size: var(--font-secondary);
   background: var(--bg-color);
   color: var(--text-color);
 }
@@ -211,10 +229,10 @@ body {
 .demo-badge {
   position: absolute;
   z-index: 2;
-  right: calc(var(--layout-unit) * 2);
-  bottom: calc(var(--layout-unit) * 1);
+  right: var(--space-pad);
+  bottom: var(--space-pad);
   font-size: var(--font-label);
-  opacity: 0.4;
+  opacity: 0.35;
 }
 .demo-badge[hidden] { display: none; }
 
@@ -222,27 +240,22 @@ body {
 
 /* Wide slots: Small-H, Large-H, XL-H -> FPS | CPU | GPU side by side */
 @media (min-aspect-ratio: 2) {
-  .main-content { flex-direction: row; }
-  .fps-panel { flex: 0 0 30%; flex-direction: column; }
+  .main-content { display: grid; grid-template-columns: 28% 1fr; grid-template-rows: 1fr auto; }
+  .fps-panel { grid-row: 1 / 3; flex-direction: column; }
   .fps-readout { min-width: 0; }
   .fps-graph { min-height: 0; }
+  .hw-row { min-height: 0; }
 }
 
 /* Short slots (Small-H 840x344): too short for card graphs - hide, don't shrink */
 @media (max-height: 400px) {
   .metric .graph { display: none; }
-  .metric { justify-content: flex-start; }
   .metric-text { flex: 1 1 auto; flex-direction: row; align-items: baseline; justify-content: space-between; }
-}
-
-/* Small vertical (696x416): FPS graph beside number stays, but give cards a bit more room */
-@media (min-aspect-ratio: 1.5) and (max-aspect-ratio: 1.8) and (max-height: 450px) {
-  .fps-panel { flex-basis: 34%; }
 }
 
 /* Tall slots: Large-V, XL-V -> stack CPU above GPU */
 @media (max-aspect-ratio: 0.6) {
-  .fps-panel { flex: 0 0 24%; flex-direction: column; }
+  .fps-panel { flex: 0 0 18%; flex-direction: column; }
   .hw-row { flex-direction: column; }
 }
 

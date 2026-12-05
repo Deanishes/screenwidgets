@@ -9,10 +9,15 @@
   <!-- Sensors -->
   <meta name="x-icue-property" content="cpuTempSensor" data-label="tr('CPU Temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'cpu-temp')" />
   <meta name="x-icue-property" content="cpuLoadSensor" data-label="tr('CPU Load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'core')" />
+  <meta name="x-icue-property" content="cpuPowerSensor" data-label="tr('CPU Power')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('power', 'package')" />
   <meta name="x-icue-property" content="ramSensor" data-label="tr('RAM Usage')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'memory-load')" />
   <meta name="x-icue-property" content="gpuTempSensor" data-label="tr('GPU Temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'gpu-temp')" />
   <meta name="x-icue-property" content="gpuLoadSensor" data-label="tr('GPU Load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'gpu-load')" />
+  <meta name="x-icue-property" content="gpuPowerSensor" data-label="tr('GPU Power')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('power', '')" />
   <meta name="x-icue-property" content="vramSensor" data-label="tr('GPU Memory (VRAM)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'frame-buffer-load')" />
+
+  <meta name="x-icue-property" content="fanSensor" data-label="tr('Fan Speed')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('fan', '')" />
+  <meta name="x-icue-property" content="pumpSensor" data-label="tr('Pump Speed')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('pump', '')" />
 
   <!-- Display -->
   <meta name="x-icue-property" content="graphHistory" data-label="tr('Graph History')" data-type="slider" data-default="60" data-min="30" data-max="300" data-step="10" data-unit-label="'s'" />
@@ -26,7 +31,7 @@
 
   <script type="application/json" id="x-icue-groups">
   [
-    { "title": "tr('Sensors')", "properties": ["cpuTempSensor", "cpuLoadSensor", "ramSensor", "gpuTempSensor", "gpuLoadSensor", "vramSensor"], "info": "tr('Pick the sensor for each reading. If a value looks wrong, choose a different sensor here.')" },
+    { "title": "tr('Sensors')", "properties": ["cpuTempSensor", "cpuLoadSensor", "cpuPowerSensor", "ramSensor", "gpuTempSensor", "gpuLoadSensor", "gpuPowerSensor", "vramSensor", "fanSensor", "pumpSensor"], "info": "tr('Pick the sensor for each reading. If a value looks wrong, choose a different sensor here.')" },
     { "title": "tr('Display')", "properties": ["graphHistory", "showGameName"] },
     { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
   ]
@@ -60,6 +65,10 @@
             <div class="metric-text"><div class="metric-label">Load</div><div class="metric-value">--</div></div>
             <div class="graph"><canvas></canvas></div>
           </div>
+          <div class="metric" data-metric="cpuPower">
+            <div class="metric-text"><div class="metric-label">Power</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
           <div class="metric" data-metric="ram">
             <div class="metric-text"><div class="metric-label">RAM</div><div class="metric-value">--</div></div>
             <div class="graph"><canvas></canvas></div>
@@ -76,11 +85,20 @@
             <div class="metric-text"><div class="metric-label">Load</div><div class="metric-value">--</div></div>
             <div class="graph"><canvas></canvas></div>
           </div>
+          <div class="metric" data-metric="gpuPower">
+            <div class="metric-text"><div class="metric-label">Power</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
           <div class="metric" data-metric="vram">
             <div class="metric-text"><div class="metric-label">VRAM</div><div class="metric-value">--</div></div>
             <div class="graph"><canvas></canvas></div>
           </div>
         </section>
+      </div>
+
+      <div class="cooling-strip">
+        <div class="strip-item" data-metric="fan"><span class="metric-label">Fan</span> <span class="metric-value">--</span></div>
+        <div class="strip-item" data-metric="pump"><span class="metric-label">Pump</span> <span class="metric-value">--</span></div>
       </div>
     </div>
 
