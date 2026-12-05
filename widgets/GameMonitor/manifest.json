@@ -3,15 +3,19 @@
   "id": "com.deanishes.gamemonitor",
   "name": "Game Monitor",
   "description": "Live FPS for the current game plus CPU and GPU temperature, load and memory, each with a rolling graph.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "preview_icon": "resources/icon.svg",
   "min_app_version": "5.47",
   "min_framework_version": "1.0.0",
   "os": [
-    { "platform": "windows" }
+    {
+      "platform": "windows"
+    }
   ],
   "supported_devices": [
-    { "type": "dashboard_lcd" }
+    {
+      "type": "dashboard_lcd"
+    }
   ],
   "required_plugins": [
     "widgetbuilder.sensorsdataprovider:Sensors:1.0",

@@ -23,7 +23,8 @@ body {
   margin: 0;
   width: 100vw;
   height: 100vh;
-  font-family: OpenSans, "Segoe UI", Arial, sans-serif;
+  /* Century Gothic ships with Microsoft Office on Windows; fall back if missing. */
+  font-family: "Century Gothic", CenturyGothic, "Segoe UI", Arial, sans-serif;
   background: transparent;
 }
 
@@ -87,7 +88,8 @@ body {
   font-size: var(--font-hero);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 0.95;
+  line-height: 1;
+  margin-top: calc(var(--layout-unit) * 1.5);
   white-space: nowrap;
 }
 
