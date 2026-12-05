@@ -23,3 +23,9 @@ Pick a station in the widget settings.
 - JR East isn't included. ODPT only offers its data for the limited-time Open Data Challenge, not for general use.
 - Delays come from ODPT's live train positions, which refresh every 30 seconds. Line status refreshes every minute. Toei publishes its status in Japanese only, so the widget translates common phrases and marks them "(translated)".
 - The data isn't guaranteed to be accurate (ODPT's terms), and the widget's footer says so.
+
+## Mini Tokyo 3D
+
+Embeds [minitokyo3d.com](https://minitokyo3d.com/), the open-source live 3D map of Tokyo's trains and planes, on the
+Edge. Touch to pan, zoom and select trains. You can choose the language and the starting view in the widget settings.
+The map and its data come from the site itself, so the widget needs an internet connection. It's touch-enabled, so it only runs on the Xeneon Edge.

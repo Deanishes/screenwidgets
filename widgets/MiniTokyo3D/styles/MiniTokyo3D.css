@@ -1,0 +1,48 @@
+:root {
+  --text-color: #ffffff;
+  --accent-color: #41c7ff;
+  --bg-color: #000000;
+  --bg-opacity: 1;
+  --layout-unit: 1vmin;
+  --font-label: max(11px, calc(var(--layout-unit) * 2));
+  --font-text: max(13px, calc(var(--layout-unit) * 3));
+}
+
+html { overflow: hidden; }
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: "Century Gothic", CenturyGothic, "Segoe UI", Arial, sans-serif;
+  background: transparent;
+}
+.widget-root { position: relative; width: 100%; height: 100%; color: var(--text-color); overflow: hidden; }
+.widget-background { position: absolute; inset: 0; opacity: var(--bg-opacity); }
+.main-glass { position: absolute; inset: 0; background-color: var(--bg-color); }
+
+/* Sits under the map: visible while it loads, or if it can't load. */
+.status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--layout-unit) * 1.4);
+  text-align: center;
+  padding: 0 calc(var(--layout-unit) * 8);
+}
+.status-label { font-size: var(--font-label); font-weight: 700; letter-spacing: 0.2em; color: var(--accent-color); }
+.status-text { font-size: var(--font-text); opacity: 0.6; line-height: 1.5; }
+
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#map.loaded { opacity: 1; }

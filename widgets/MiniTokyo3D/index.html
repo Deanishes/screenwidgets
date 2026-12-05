@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tr('Mini Tokyo 3D')</title>
+  <link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+
+  <meta name="x-icue-property" content="mapLanguage" data-label="tr('Language')" data-type="combobox" data-default="'en'" data-values="[{'key':'en','value':'English'},{'key':'ja','value':'Japanese'}]" />
+  <meta name="x-icue-property" content="startView" data-label="tr('Start View')" data-type="combobox" data-default="'tokyo'" data-values="[{'key':'tokyo','value':'Central Tokyo'},{'key':'shinjuku','value':'Shinjuku'},{'key':'shibuya','value':'Shibuya'},{'key':'tokyostation','value':'Tokyo Station'},{'key':'haneda','value':'Haneda Airport'},{'key':'wide','value':'Greater Tokyo'}]" />
+
+  <meta name="x-icue-property" content="textColor" data-label="tr('Text Color')" data-type="color" data-default="'#ffffff'" />
+  <meta name="x-icue-property" content="accentColor" data-label="tr('Accent Color')" data-type="color" data-default="'#41c7ff'" />
+  <meta name="x-icue-property" content="backgroundColor" data-label="tr('Background Color')" data-type="color" data-default="'#000000'" />
+  <meta name="x-icue-property" content="transparency" data-label="tr('Background Transparency')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <script type="application/json" id="x-icue-groups">
+  [
+    { "title": "tr('Map')", "properties": ["mapLanguage", "startView"], "info": "tr('Map content and data come from minitokyo3d.com. Touch the map to pan, zoom and select trains.')" },
+    { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
+  ]
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="styles/MiniTokyo3D.css" />
+</head>
+<body>
+  <div class="widget-root">
+    <div class="widget-background" aria-hidden="true"><div class="main-glass"></div></div>
+    <div class="status" id="status">
+      <div class="status-label">MINI TOKYO 3D</div>
+      <div class="status-text" id="status-text">Loading the map...</div>
+    </div>
+    <iframe id="map" title="Mini Tokyo 3D" allow="fullscreen; autoplay"></iframe>
+  </div>
+  <script src="scripts/MiniTokyo3D.js"></script>
+</body>
+</html>

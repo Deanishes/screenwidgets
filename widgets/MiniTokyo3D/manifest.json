@@ -1,0 +1,27 @@
+{
+  "author": "Deanishes",
+  "id": "com.deanishes.minitokyo3d",
+  "name": "Mini Tokyo 3D",
+  "description": "The live 3D map of Tokyo's trains and planes from minitokyo3d.com, embedded on the Edge. Touch to pan, zoom and tap trains.",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.52",
+  "min_framework_version": "1.9.0",
+  "os": [
+    { "platform": "windows" }
+  ],
+  "supported_devices": [
+    { "type": "dashboard_lcd" }
+  ],
+  "interactive": true,
+  "permissions": [
+    { "type": "url", "domain": "minitokyo3d.com" },
+    { "type": "url", "domain": "mapbox.com" },
+    { "type": "url", "domain": "mini-tokyo.appspot.com" },
+    { "type": "url", "domain": "odpt.org" },
+    { "type": "url", "domain": "rainviewer.com" },
+    { "type": "url", "domain": "unpkg.com" },
+    { "type": "url", "domain": "googletagmanager.com" },
+    { "type": "url", "domain": "google-analytics.com" }
+  ]
+}
