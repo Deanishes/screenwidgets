@@ -1,0 +1,20 @@
+{
+  "author": "Deanishes",
+  "id": "com.deanishes.volumecontrol",
+  "name": "Volume Control",
+  "description": "Touch volume slider and mute for the default Windows playback device. Needs the free Volume Helper script running on the PC.",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.52",
+  "min_framework_version": "1.9.0",
+  "os": [
+    { "platform": "windows" }
+  ],
+  "supported_devices": [
+    { "type": "dashboard_lcd" }
+  ],
+  "interactive": true,
+  "permissions": [
+    { "type": "url", "domain": "localhost", "port": 51723 }
+  ]
+}

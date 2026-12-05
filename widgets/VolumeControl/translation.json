@@ -1,0 +1,11 @@
+{
+  "Volume Control": "Volume Control",
+  "Volume": "Volume",
+  "Show Device Name": "Show Device Name",
+  "Controls the default Windows playback device. Requires the Volume Helper script to be running on this PC.": "Controls the default Windows playback device. Requires the Volume Helper script to be running on this PC.",
+  "Widget Personalization": "Widget Personalization",
+  "Text Color": "Text Color",
+  "Accent Color": "Accent Color",
+  "Background Color": "Background Color",
+  "Background Transparency": "Background Transparency"
+}

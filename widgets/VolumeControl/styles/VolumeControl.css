@@ -1,0 +1,185 @@
+:root {
+  --text-color: #ffffff;
+  --accent-color: #41c7ff;
+  --bg-color: #000000;
+  --bg-opacity: 1;
+  --vol: 0;            /* 0..1, set from JS */
+
+  /* Same minimal language as Game Monitor. Designed for Small horizontal (840x344 -> 3.44px). */
+  --layout-unit: 1vmin;
+
+  --space-pad: min(48px, calc(var(--layout-unit) * 9));
+  --space-gap: min(40px, calc(var(--layout-unit) * 8));
+  --font-hero: min(80px, calc(var(--layout-unit) * 18));
+  --font-unit: max(13px, calc(var(--layout-unit) * 6));
+  --font-label: max(11px, calc(var(--layout-unit) * 3.4));
+  --knob: min(26px, calc(var(--layout-unit) * 6));
+  --track: max(3px, calc(var(--layout-unit) * 1.2));
+  --button: min(130px, calc(var(--layout-unit) * 30));
+}
+
+html { overflow: hidden; }
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: "Century Gothic", CenturyGothic, "Segoe UI", Arial, sans-serif;
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.widget-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--text-color);
+  overflow: hidden;
+}
+
+.widget-background { position: absolute; inset: 0; opacity: var(--bg-opacity); }
+.main-glass { position: absolute; inset: 0; background-color: var(--bg-color); }
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--space-pad);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-gap);
+}
+
+/* ---------- Readout ---------- */
+.readout {
+  flex: 0 0 auto;
+  min-width: min(200px, calc(var(--layout-unit) * 46));
+  max-width: min(260px, calc(var(--layout-unit) * 60));
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent-color);
+}
+
+.vol-value {
+  font-size: var(--font-hero);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: calc(var(--layout-unit) * 2) 0 calc(var(--layout-unit) * 1.5);
+  white-space: nowrap;
+}
+.vol-unit {
+  font-size: var(--font-unit);
+  font-weight: 400;
+  opacity: 0.5;
+  margin-left: calc(var(--layout-unit) * 1);
+}
+
+.device {
+  font-size: var(--font-label);
+  opacity: 0.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Slider (the whole row height is the touch target) ---------- */
+.slider {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--track);
+  transform: translateY(-50%);
+  border-radius: var(--track);
+  background: color-mix(in srgb, var(--text-color) 12%, transparent);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: calc(var(--vol) * 100%);
+  background: var(--accent-color);
+  border-radius: var(--track);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--vol) * 100%);
+  width: var(--knob);
+  height: var(--knob);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--text-color);
+  box-shadow: 0 0 0 calc(var(--layout-unit) * 1.2) color-mix(in srgb, var(--accent-color) 25%, transparent);
+}
+
+/* ---------- Mute button ---------- */
+.mute-btn {
+  flex: 0 0 auto;
+  width: var(--button);
+  height: var(--button);
+  padding: calc(var(--button) * 0.26);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+  background: color-mix(in srgb, var(--text-color) 4%, transparent);
+  color: var(--text-color);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mute-btn svg { width: 100%; height: 100%; display: block; }
+.mute-btn .icon-off { display: none; }
+.mute-btn:active { transform: scale(0.95); }
+
+/* ---------- Muted ---------- */
+.is-muted .vol-value { opacity: 0.35; }
+.is-muted .fill { background: color-mix(in srgb, var(--text-color) 35%, transparent); }
+.is-muted .knob { box-shadow: none; }
+.is-muted .mute-btn {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+.is-muted .mute-btn .icon-on { display: none; }
+.is-muted .mute-btn .icon-off { display: inline; }
+
+/* ---------- Helper not reachable ---------- */
+.is-offline .vol-value,
+.is-offline .slider,
+.is-offline .mute-btn { opacity: 0.25; pointer-events: none; }
+.is-offline .device { opacity: 0.8; }
+
+.hide-device .device { display: none; }
+.is-offline.hide-device .device { display: block; } /* setup hint always shows */
+
+/* ---------- Other Edge sizes ---------- */
+/* Portrait slots: stack readout, slider, button */
+@media (max-aspect-ratio: 1) {
+  .main-content { flex-direction: column; justify-content: center; align-items: stretch; }
+  .readout { max-width: none; align-items: center; text-align: center; }
+  .slider { flex: 0 0 calc(var(--layout-unit) * 16); }
+  .mute-btn { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
