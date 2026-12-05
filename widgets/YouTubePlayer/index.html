@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tr('YouTube Player')</title>
+  <link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+
+  <meta name="x-icue-property" content="videoLink" data-label="tr('Video or Playlist Link')" data-type="textfield" data-default="''" />
+  <meta name="x-icue-property" content="autoPlay" data-label="tr('Play Automatically')" data-type="switch" data-default="true" />
+  <meta name="x-icue-property" content="loopVideo" data-label="tr('Loop')" data-type="switch" data-default="false" />
+  <meta name="x-icue-property" content="videoVolume" data-label="tr('Video Volume')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <meta name="x-icue-property" content="textColor" data-label="tr('Text Color')" data-type="color" data-default="'#ffffff'" />
+  <meta name="x-icue-property" content="accentColor" data-label="tr('Accent Color')" data-type="color" data-default="'#41c7ff'" />
+  <meta name="x-icue-property" content="backgroundColor" data-label="tr('Background Color')" data-type="color" data-default="'#000000'" />
+  <meta name="x-icue-property" content="transparency" data-label="tr('Background Transparency')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <script type="application/json" id="x-icue-groups">
+  [
+    { "title": "tr('Video')", "properties": ["videoLink", "autoPlay", "loopVideo", "videoVolume"], "info": "tr('Paste a YouTube video or playlist link. Tap the widget to play or pause.')" },
+    { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
+  ]
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="styles/YouTubePlayer.css" />
+</head>
+<body>
+  <div class="widget-root" id="root">
+    <div class="widget-background" aria-hidden="true"><div class="main-glass"></div></div>
+
+    <div id="frame" class="hidden">
+      <div id="player"></div>
+    </div>
+
+    <!-- Covers the video: blocks YouTube's own hover/tap UI and takes our taps instead. -->
+    <div id="shield">
+      <div id="paused-cover" aria-hidden="true">
+        <button type="button" class="nav" id="prev" aria-label="Previous">
+          <svg viewBox="0 0 48 48" fill="currentColor"><rect x="11" y="12" width="4" height="24" rx="1.5"/><path d="M37 12v24L18 24z"/></svg>
+        </button>
+        <svg class="play-mark" viewBox="0 0 48 48" fill="currentColor"><path d="M16 10v28l22-14z"/></svg>
+        <button type="button" class="nav" id="next" aria-label="Next">
+          <svg viewBox="0 0 48 48" fill="currentColor"><rect x="33" y="12" width="4" height="24" rx="1.5"/><path d="M11 12v24l19-12z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="message" id="message">
+      <div class="message-label">YOUTUBE</div>
+      <div class="message-text" id="message-text">Loading...</div>
+    </div>
+  </div>
+  <script src="scripts/YouTubePlayer.js"></script>
+</body>
+</html>

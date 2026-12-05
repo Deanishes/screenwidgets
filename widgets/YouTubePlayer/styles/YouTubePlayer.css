@@ -1,0 +1,76 @@
+:root {
+  --text-color: #ffffff;
+  --accent-color: #41c7ff;
+  --bg-color: #000000;
+  --bg-opacity: 1;
+  --layout-unit: 1vmin;
+  --font-label: max(11px, calc(var(--layout-unit) * 2));
+}
+
+html { overflow: hidden; }
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: "Century Gothic", CenturyGothic, "Segoe UI", Arial, sans-serif;
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.widget-root { position: relative; width: 100%; height: 100%; color: var(--text-color); overflow: hidden; }
+.widget-background { position: absolute; inset: 0; opacity: var(--bg-opacity); }
+.main-glass { position: absolute; inset: 0; background-color: var(--bg-color); }
+
+/* Letterbox: largest 16:9 box that fits, centered. Bars show the background colour. */
+#frame {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  background: #000;
+  z-index: 1;
+}
+#frame.hidden { visibility: hidden; }
+#player, #frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+#shield { position: absolute; inset: 0; z-index: 2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* Paused: dark cover hides YouTube's "More videos" panel. */
+#paused-cover {
+  position: absolute; inset: 0;
+  display: none;
+  align-items: center; justify-content: center;
+  gap: calc(var(--layout-unit) * 12);
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--text-color);
+}
+.is-paused #paused-cover { display: flex; }
+.play-mark { width: calc(var(--layout-unit) * 9); height: calc(var(--layout-unit) * 9); opacity: 0.6; }
+.nav {
+  display: none;
+  width: calc(var(--layout-unit) * 12); height: calc(var(--layout-unit) * 12);
+  padding: calc(var(--layout-unit) * 3.2);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+  background: color-mix(in srgb, var(--text-color) 4%, transparent);
+  color: var(--text-color);
+  opacity: 0.8;
+}
+.nav svg { width: 100%; height: 100%; display: block; }
+.is-playlist .nav { display: block; }
+
+.message {
+  position: absolute; inset: 0; z-index: 3;
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--layout-unit) * 1.5);
+  text-align: center;
+  padding: 0 calc(var(--layout-unit) * 10);
+  pointer-events: none;
+}
+.has-message .message { display: flex; }
+.message-label { font-size: var(--font-label); font-weight: 700; letter-spacing: 0.2em; color: var(--accent-color); }
+.message-text { font-size: var(--font-label); opacity: 0.55; max-width: 60ch; }

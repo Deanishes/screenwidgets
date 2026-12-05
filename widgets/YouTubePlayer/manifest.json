@@ -1,0 +1,28 @@
+{
+  "author": "Deanishes",
+  "id": "com.deanishes.youtubeplayer",
+  "name": "YouTube Player",
+  "description": "Plays a YouTube video or playlist on the Edge with nothing else on screen. Paste the link in the widget settings; tap to play or pause.",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.52",
+  "min_framework_version": "1.9.0",
+  "os": [
+    { "platform": "windows" }
+  ],
+  "supported_devices": [
+    { "type": "dashboard_lcd" }
+  ],
+  "interactive": true,
+  "permissions": [
+    { "type": "url", "domain": "youtube.com" },
+    { "type": "url", "domain": "youtube-nocookie.com" },
+    { "type": "url", "domain": "googlevideo.com" },
+    { "type": "url", "domain": "ytimg.com" },
+    { "type": "url", "domain": "ggpht.com" },
+    { "type": "url", "domain": "gstatic.com" },
+    { "type": "url", "domain": "googleapis.com" },
+    { "type": "url", "domain": "google.com" },
+    { "type": "speaker" }
+  ]
+}
