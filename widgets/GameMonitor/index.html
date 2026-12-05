@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tr('Game Monitor')</title>
+  <link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+
+  <!-- Sensors -->
+  <meta name="x-icue-property" content="cpuTempSensor" data-label="tr('CPU Temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'cpu-temp')" />
+  <meta name="x-icue-property" content="cpuLoadSensor" data-label="tr('CPU Load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'core')" />
+  <meta name="x-icue-property" content="ramSensor" data-label="tr('RAM Usage')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'memory-load')" />
+  <meta name="x-icue-property" content="gpuTempSensor" data-label="tr('GPU Temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'gpu-temp')" />
+  <meta name="x-icue-property" content="gpuLoadSensor" data-label="tr('GPU Load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'gpu-load')" />
+  <meta name="x-icue-property" content="vramSensor" data-label="tr('GPU Memory (VRAM)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'frame-buffer-load')" />
+
+  <!-- Display -->
+  <meta name="x-icue-property" content="graphHistory" data-label="tr('Graph History')" data-type="slider" data-default="60" data-min="30" data-max="300" data-step="10" data-unit-label="'s'" />
+  <meta name="x-icue-property" content="showGameName" data-label="tr('Show Game Name')" data-type="switch" data-default="true" />
+
+  <!-- Widget Personalization -->
+  <meta name="x-icue-property" content="textColor" data-label="tr('Text Color')" data-type="color" data-default="'#ffffff'" />
+  <meta name="x-icue-property" content="accentColor" data-label="tr('Accent Color')" data-type="color" data-default="'#41c7ff'" />
+  <meta name="x-icue-property" content="backgroundColor" data-label="tr('Background Color')" data-type="color" data-default="'#000000'" />
+  <meta name="x-icue-property" content="transparency" data-label="tr('Background Transparency')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <script type="application/json" id="x-icue-groups">
+  [
+    { "title": "tr('Sensors')", "properties": ["cpuTempSensor", "cpuLoadSensor", "ramSensor", "gpuTempSensor", "gpuLoadSensor", "vramSensor"], "info": "tr('Pick the sensor for each reading. If a value looks wrong, choose a different sensor here.')" },
+    { "title": "tr('Display')", "properties": ["graphHistory", "showGameName"] },
+    { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
+  ]
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="styles/GameMonitor.css" />
+</head>
+<body>
+  <div class="widget-root">
+    <div class="widget-background" aria-hidden="true"><div class="main-glass"></div></div>
+
+    <div class="main-content">
+      <section class="fps-panel is-idle" id="fps-panel">
+        <div class="fps-readout">
+          <div class="label-text fps-label">FPS</div>
+          <div class="fps-value" id="fps-value">--</div>
+          <div class="fps-stats label-text" id="fps-stats">No game detected</div>
+          <div class="fps-game label-text" id="fps-game"></div>
+        </div>
+        <div class="graph fps-graph"><canvas id="fps-canvas"></canvas></div>
+      </section>
+
+      <div class="hw-row">
+        <section class="card" aria-label="CPU">
+          <div class="card-title">CPU</div>
+          <div class="metric" data-metric="cpuTemp">
+            <div class="metric-text"><div class="metric-label">Temp</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+          <div class="metric" data-metric="cpuLoad">
+            <div class="metric-text"><div class="metric-label">Load</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+          <div class="metric" data-metric="ram">
+            <div class="metric-text"><div class="metric-label">RAM</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="GPU">
+          <div class="card-title">GPU</div>
+          <div class="metric" data-metric="gpuTemp">
+            <div class="metric-text"><div class="metric-label">Temp</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+          <div class="metric" data-metric="gpuLoad">
+            <div class="metric-text"><div class="metric-label">Load</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+          <div class="metric" data-metric="vram">
+            <div class="metric-text"><div class="metric-label">VRAM</div><div class="metric-value">--</div></div>
+            <div class="graph"><canvas></canvas></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="state-overlay" id="state-overlay">Loading...</div>
+    <div class="demo-badge" id="demo-badge" hidden>Preview data</div>
+  </div>
+
+  <script src="scripts/GameMonitor.js"></script>
+</body>
+</html>

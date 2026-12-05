@@ -1,0 +1,19 @@
+{
+  "Game Monitor": "Game Monitor",
+  "Sensors": "Sensors",
+  "CPU Temperature": "CPU Temperature",
+  "CPU Load": "CPU Load",
+  "RAM Usage": "RAM Usage",
+  "GPU Temperature": "GPU Temperature",
+  "GPU Load": "GPU Load",
+  "GPU Memory (VRAM)": "GPU Memory (VRAM)",
+  "Pick the sensor for each reading. If a value looks wrong, choose a different sensor here.": "Pick the sensor for each reading. If a value looks wrong, choose a different sensor here.",
+  "Display": "Display",
+  "Graph History": "Graph History",
+  "Show Game Name": "Show Game Name",
+  "Widget Personalization": "Widget Personalization",
+  "Text Color": "Text Color",
+  "Accent Color": "Accent Color",
+  "Background Color": "Background Color",
+  "Background Transparency": "Background Transparency"
+}

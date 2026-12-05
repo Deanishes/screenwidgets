@@ -1,0 +1,249 @@
+:root {
+  --text-color: #ffffff;
+  --accent-color: #41c7ff;
+  --bg-color: #000000;
+  --bg-opacity: 1;
+
+  /* One baseline; every size below derives from it.
+     Medium horizontal (840x696) and Medium vertical (696x840) both give 6.96px. */
+  --layout-unit: 1vmin;
+
+  --space-pad: calc(var(--layout-unit) * 4);
+  --space-gap: calc(var(--layout-unit) * 3);
+  --radius-card: calc(var(--layout-unit) * 3);
+  --font-hero: calc(var(--layout-unit) * 18);
+  --font-secondary: calc(var(--layout-unit) * 6);
+  --font-title: calc(var(--layout-unit) * 4);
+  --font-label: calc(var(--layout-unit) * 3.2);
+}
+
+html { overflow: hidden; }
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: OpenSans, "Segoe UI", Arial, sans-serif;
+  background: transparent;
+}
+
+.widget-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--text-color);
+  overflow: hidden;
+}
+
+.widget-background {
+  position: absolute;
+  inset: 0;
+  opacity: var(--bg-opacity);
+}
+.main-glass {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-color);
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--space-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap);
+}
+
+.label-text { font-size: var(--font-label); }
+
+/* ---------- FPS panel (hero) ---------- */
+.fps-panel {
+  flex: 0 0 38%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--space-gap);
+}
+
+.fps-readout {
+  flex: 0 0 auto;
+  min-width: calc(var(--layout-unit) * 36);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fps-label {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent-color);
+}
+
+.fps-value {
+  font-size: var(--font-hero);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.fps-stats {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-top: calc(var(--layout-unit) * 1);
+}
+
+.fps-game {
+  opacity: 0.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(var(--layout-unit) * 40);
+}
+
+.fps-graph { flex: 1 1 0; }
+
+/* No game running: keep the layout, dim it. */
+.fps-panel.is-idle .fps-value,
+.fps-panel.is-idle .fps-graph { opacity: 0.3; }
+.fps-panel.is-idle .fps-label { color: var(--text-color); opacity: 0.5; }
+
+/* ---------- CPU / GPU cards ---------- */
+.hw-row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-gap);
+}
+
+.card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--layout-unit) * 2.5) calc(var(--layout-unit) * 3);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--text-color) 7%, transparent);
+}
+
+.card-title {
+  font-size: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+  margin-bottom: calc(var(--layout-unit) * 1);
+}
+
+.metric {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--layout-unit) * 2);
+  border-top: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+
+.metric-text {
+  flex: 0 0 calc(var(--layout-unit) * 17);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metric-label {
+  font-size: var(--font-label);
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+.metric-value {
+  font-size: var(--font-secondary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.metric.no-sensor .metric-value { opacity: 0.35; }
+
+.graph {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+}
+.metric .graph { margin: calc(var(--layout-unit) * 1.2) 0; }
+.graph canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- States ---------- */
+.state-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 calc(var(--layout-unit) * 8);
+  font-size: calc(var(--layout-unit) * 4.5);
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+.state-overlay[hidden] { display: none; }
+
+.demo-badge {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--layout-unit) * 2);
+  bottom: calc(var(--layout-unit) * 1);
+  font-size: var(--font-label);
+  opacity: 0.4;
+}
+.demo-badge[hidden] { display: none; }
+
+/* ---------- Other Edge sizes (designed for Medium; these keep it usable) ---------- */
+
+/* Wide slots: Small-H, Large-H, XL-H -> FPS | CPU | GPU side by side */
+@media (min-aspect-ratio: 2) {
+  .main-content { flex-direction: row; }
+  .fps-panel { flex: 0 0 30%; flex-direction: column; }
+  .fps-readout { min-width: 0; }
+  .fps-graph { min-height: 0; }
+}
+
+/* Short slots (Small-H 840x344): too short for card graphs - hide, don't shrink */
+@media (max-height: 400px) {
+  .metric .graph { display: none; }
+  .metric { justify-content: flex-start; }
+  .metric-text { flex: 1 1 auto; flex-direction: row; align-items: baseline; justify-content: space-between; }
+}
+
+/* Small vertical (696x416): FPS graph beside number stays, but give cards a bit more room */
+@media (min-aspect-ratio: 1.5) and (max-aspect-ratio: 1.8) and (max-height: 450px) {
+  .fps-panel { flex-basis: 34%; }
+}
+
+/* Tall slots: Large-V, XL-V -> stack CPU above GPU */
+@media (max-aspect-ratio: 0.6) {
+  .fps-panel { flex: 0 0 24%; flex-direction: column; }
+  .hw-row { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
