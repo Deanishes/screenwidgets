@@ -1,0 +1,14 @@
+{
+  "Tokyo Departures": "Tokyo Departures",
+  "Station": "Station",
+  "ODPT Key": "ODPT Key",
+  "Show Line Status": "Show Line Status",
+  "Data": "Data",
+  "Toei lines work straight away. Tokyo Metro lines need a free key from developer.odpt.org.": "Toei lines work straight away. Tokyo Metro lines need a free key from developer.odpt.org.",
+  "Paste your ODPT access token (consumer key) here to add Tokyo Metro lines.": "Paste your ODPT access token (consumer key) here to add Tokyo Metro lines.",
+  "Widget Personalization": "Widget Personalization",
+  "Text Color": "Text Color",
+  "Accent Color": "Accent Color",
+  "Background Color": "Background Color",
+  "Background Transparency": "Background Transparency"
+}

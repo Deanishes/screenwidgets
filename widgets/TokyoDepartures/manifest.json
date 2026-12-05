@@ -1,0 +1,20 @@
+{
+  "author": "Deanishes",
+  "id": "com.deanishes.tokyodepartures",
+  "name": "Tokyo Departures",
+  "description": "Next departures and live delays for major Tokyo stations (Tokyo Metro and Toei lines), from the Public Transportation Open Data Center (ODPT).",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.52",
+  "min_framework_version": "1.9.0",
+  "os": [
+    { "platform": "windows" }
+  ],
+  "supported_devices": [
+    { "type": "dashboard_lcd" }
+  ],
+  "permissions": [
+    { "type": "url", "domain": "api-public.odpt.org", "port": 443 },
+    { "type": "url", "domain": "api.odpt.org", "port": 443 }
+  ]
+}

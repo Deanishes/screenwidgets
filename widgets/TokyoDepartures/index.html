@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tr('Tokyo Departures')</title>
+  <link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+
+  <meta name="x-icue-property" content="station" data-label="tr('Station')" data-type="combobox" data-default="'shinjuku'" data-values="[{'key':'shinjuku','value':'Shinjuku'},{'key':'tokyo','value':'Tokyo'},{'key':'shibuya','value':'Shibuya'},{'key':'ikebukuro','value':'Ikebukuro'},{'key':'ueno','value':'Ueno'},{'key':'ginza','value':'Ginza'},{'key':'otemachi','value':'Otemachi'},{'key':'nihombashi','value':'Nihombashi'},{'key':'shimbashi','value':'Shimbashi'},{'key':'roppongi','value':'Roppongi'},{'key':'iidabashi','value':'Iidabashi'},{'key':'jimbocho','value':'Jimbocho'},{'key':'asakusa','value':'Asakusa'},{'key':'oshiage','value':'Oshiage (Skytree)'},{'key':'akihabara','value':'Akihabara'},{'key':'sengakuji','value':'Sengakuji (for Shinagawa)'}]" />
+  <meta name="x-icue-property" content="odptKey" data-label="tr('ODPT Key')" data-type="textfield" data-default="''" />
+  <meta name="x-icue-property" content="showLineStatus" data-label="tr('Show Line Status')" data-type="switch" data-default="true" />
+
+  <meta name="x-icue-property" content="textColor" data-label="tr('Text Color')" data-type="color" data-default="'#ffffff'" />
+  <meta name="x-icue-property" content="accentColor" data-label="tr('Accent Color')" data-type="color" data-default="'#41c7ff'" />
+  <meta name="x-icue-property" content="backgroundColor" data-label="tr('Background Color')" data-type="color" data-default="'#000000'" />
+  <meta name="x-icue-property" content="transparency" data-label="tr('Background Transparency')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <script type="application/json" id="x-icue-groups">
+  [
+    { "title": "tr('Station')", "properties": ["station", "showLineStatus"], "info": "tr('Toei lines work straight away. Tokyo Metro lines need a free key from developer.odpt.org.')" },
+    { "title": "tr('Data')", "properties": ["odptKey"], "info": "tr('Paste your ODPT access token (consumer key) here to add Tokyo Metro lines.')" },
+    { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
+  ]
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="styles/TokyoDepartures.css" />
+</head>
+<body>
+  <div class="widget-root">
+    <div class="widget-background" aria-hidden="true"><div class="main-glass"></div></div>
+
+    <div class="main-content">
+      <div class="head">
+        <div class="head-left">
+          <div class="label-text kicker">DEPARTURES</div>
+          <div class="station-name" id="station-name">--</div>
+        </div>
+        <div class="head-right">
+          <div class="clock" id="clock">--:--</div>
+          <div class="label-text dim">Tokyo time</div>
+        </div>
+      </div>
+
+      <section class="lines" id="lines"></section>
+
+      <section class="board">
+        <div class="board-head label-text">
+          <div class="c-time">TIME</div>
+          <div class="c-line"></div>
+          <div class="c-dest">DESTINATION</div>
+          <div class="c-due">DUE</div>
+        </div>
+        <div class="rows" id="rows"></div>
+        <div class="board-message" id="board-message"></div>
+      </section>
+
+      <footer class="foot label-text" id="foot">Data: ODPT</footer>
+    </div>
+  </div>
+  <script src="scripts/TokyoDepartures.js"></script>
+</body>
+</html>
