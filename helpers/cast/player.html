@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Edge Cast Player</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  /* Letterbox: largest 16:9 box that fits, centered. */
+  #frame {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%);
+    background: #000;
+  }
+  #frame.hidden { visibility: hidden; }
+  #player, #frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Blocks touches/hover so YouTube never shows its title bar or controls. */
+  #shield { position: absolute; inset: 0; }
+  /* Paused: cover YouTube's "More videos" panel with a quiet pause mark. */
+  #paused {
+    position: absolute; inset: 0; display: none;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center; justify-content: center;
+  }
+  #paused.show { display: flex; }
+  #paused svg { width: 7vmin; height: 7vmin; opacity: 0.5; }
+  #idle {
+    position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+  }
+  #idle.hidden { display: none; }
+  #idle svg { width: 9vmin; height: 9vmin; opacity: 0.12; }
+</style>
+</head>
+<body>
+<div id="idle" aria-hidden="true">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 14V10a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H28"/>
+    <path d="M6 24a14 14 0 0 1 14 14"/><path d="M6 31a7 7 0 0 1 7 7"/><path d="M6 38h.01"/>
+  </svg>
+</div>
+<div id="frame" class="hidden">
+  <div id="player"></div>
+  <div id="shield"></div>
+  <div id="paused" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="#fff"><rect x="13" y="10" width="7" height="28" rx="2"/><rect x="28" y="10" width="7" height="28" rx="2"/></svg>
+  </div>
+</div>
+
+<script>
+  var POLL_MS = 1000;
+  var REPORT_MS = 2000;
+  var player = null;
+  var ready = false;
+  var lastSeq = -1;
+  var lastCommandSeq = -1;
+  var current = '';       // video id loaded in the player
+  var volume = 100;       // set by the widget via postMessage
+  var mutedFallback = false;
+  var soundCheckTimer = null;
+
+  var frameEl = document.getElementById('frame');
+  var idleEl = document.getElementById('idle');
+  var pausedEl = document.getElementById('paused');
+
+  function show(playing) {
+    frameEl.classList.toggle('hidden', !playing);
+    idleEl.classList.toggle('hidden', playing);
+  }
+
+  function post(path) {
+    return fetch(path, { method: 'POST', cache: 'no-store' }).catch(function () {});
+  }
+
+  function stateName() {
+    if (!player || !ready || !current) return 'idle';
+    var s = player.getPlayerState();
+    if (s === 1) return 'playing';
+    if (s === 2) return 'paused';
+    if (s === 3) return 'buffering';
+    if (s === 0) return 'ended';
+    return 'loading';
+  }
+
+  function report() {
+    var t = (player && ready && current && player.getCurrentTime) ? player.getCurrentTime() : 0;
+    var muted = !!(player && ready && player.isMuted && player.isMuted());
+    post('/report?state=' + stateName() + '&muted=' + muted + '&time=' + Math.floor(t || 0));
+  }
+
+  // Autoplay with sound can be blocked by the embedding app. If the video
+  // hasn't started shortly after loading, play muted rather than not at all.
+  function checkSound() {
+    clearTimeout(soundCheckTimer);
+    soundCheckTimer = setTimeout(function () {
+      if (!player || !current) return;
+      var s = player.getPlayerState();
+      if (s !== 1 && s !== 3 && s !== 2) {
+        mutedFallback = true;
+        player.mute();
+        player.playVideo();
+        report();
+      }
+    }, 2500);
+  }
+
+  function load(videoId, start) {
+    current = videoId;
+    pausedEl.classList.remove('show');
+    show(true);
+    if (!mutedFallback) { player.unMute(); }
+    player.setVolume(volume);
+    player.loadVideoById({ videoId: videoId, startSeconds: start || 0 });
+    checkSound();
+  }
+
+  function stop() {
+    current = '';
+    pausedEl.classList.remove('show');
+    if (player && ready) player.stopVideo();
+    show(false);
+  }
+
+  function applyState(s) {
+    if (!ready) return;
+    if (s.seq !== lastSeq) {
+      var first = lastSeq === -1;
+      lastSeq = s.seq;
+      // On first contact, resume whatever is already cast (e.g. iCUE restarted).
+      if (s.videoId && (!first || s.seq > 0)) load(s.videoId, s.start);
+      if (!s.videoId) stop();
+    }
+    if (s.commandSeq !== lastCommandSeq) {
+      var initial = lastCommandSeq === -1;
+      lastCommandSeq = s.commandSeq;
+      if (!initial) {
+        if (s.command === 'pause' && current) player.pauseVideo();
+        if (s.command === 'play' && current) {
+          // A tap in Chrome is a user gesture there, not here; try sound again.
+          if (mutedFallback) { mutedFallback = false; player.unMute(); checkSound(); }
+          player.playVideo();
+        }
+        if (s.command === 'stop') stop();
+      }
+    }
+  }
+
+  function poll() {
+    fetch('/state', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(applyState)
+      .catch(function () {});
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'edge-cast-settings') return;
+    volume = Math.max(0, Math.min(100, Number(d.volume)));
+    if (!Number.isFinite(volume)) volume = 100;
+    if (player && ready) player.setVolume(volume);
+  });
+
+  // Called by the YouTube IFrame API once it has loaded.
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%',
+      height: '100%',
+      playerVars: {
+        autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+        rel: 0, playsinline: 1, modestbranding: 1, cc_load_policy: 0,
+        origin: location.origin
+      },
+      events: {
+        onReady: function () {
+          ready = true;
+          poll();
+          setInterval(poll, POLL_MS);
+          setInterval(report, REPORT_MS);
+        },
+        onStateChange: function (e) {
+          pausedEl.classList.toggle('show', e.data === 2);
+          if (e.data === 0) stop();          // ended: hide YouTube's end screen
+          report();
+        },
+        onError: function () {
+          // Embedding disabled by the uploader, removed video, etc.
+          stop();
+          post('/report?state=error&muted=false&time=0');
+        }
+      }
+    });
+  }
+
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = function () { post('/report?state=noyoutube&muted=false&time=0'); };
+  document.head.appendChild(tag);
+</script>
+</body>
+</html>

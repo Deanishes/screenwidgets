@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Send to Xeneon Edge</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="label">XENEON EDGE</div>
+  <div class="now" id="now">Checking...</div>
+  <div class="sub" id="sub"></div>
+
+  <button class="primary" id="cast" disabled>Send this video</button>
+  <div class="row">
+    <button id="toggle" disabled>Pause</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="hint">Shortcut: Alt+Shift+E &middot; or right-click a video or link</div>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

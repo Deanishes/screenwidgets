@@ -1,0 +1,28 @@
+{
+  "author": "Deanishes",
+  "id": "com.deanishes.youtubecast",
+  "name": "YouTube Cast",
+  "description": "Plays YouTube videos sent from Chrome with the Send to Xeneon Edge extension, with nothing else on screen. Needs the Cast Helper script running on the PC.",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.52",
+  "min_framework_version": "1.9.0",
+  "os": [
+    { "platform": "windows" }
+  ],
+  "supported_devices": [
+    { "type": "dashboard_lcd" }
+  ],
+  "permissions": [
+    { "type": "url", "domain": "localhost", "port": 51724 },
+    { "type": "url", "domain": "youtube.com" },
+    { "type": "url", "domain": "youtube-nocookie.com" },
+    { "type": "url", "domain": "googlevideo.com" },
+    { "type": "url", "domain": "ytimg.com" },
+    { "type": "url", "domain": "ggpht.com" },
+    { "type": "url", "domain": "gstatic.com" },
+    { "type": "url", "domain": "googleapis.com" },
+    { "type": "url", "domain": "google.com" },
+    { "type": "speaker" }
+  ]
+}

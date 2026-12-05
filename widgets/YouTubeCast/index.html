@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tr('YouTube Cast')</title>
+  <link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+
+  <meta name="x-icue-property" content="videoVolume" data-label="tr('Video Volume')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <meta name="x-icue-property" content="textColor" data-label="tr('Text Color')" data-type="color" data-default="'#ffffff'" />
+  <meta name="x-icue-property" content="accentColor" data-label="tr('Accent Color')" data-type="color" data-default="'#41c7ff'" />
+  <meta name="x-icue-property" content="backgroundColor" data-label="tr('Background Color')" data-type="color" data-default="'#000000'" />
+  <meta name="x-icue-property" content="transparency" data-label="tr('Background Transparency')" data-type="slider" data-default="100" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+
+  <script type="application/json" id="x-icue-groups">
+  [
+    { "title": "tr('Video')", "properties": ["videoVolume"], "info": "tr('Send videos from Chrome with the Send to Xeneon Edge extension. Requires the Cast Helper script to be running on this PC.')" },
+    { "title": "tr('Widget Personalization')", "properties": ["textColor", "accentColor", "backgroundColor", "transparency"] }
+  ]
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="styles/YouTubeCast.css" />
+</head>
+<body>
+  <div class="widget-root is-offline" id="root">
+    <div class="widget-background" aria-hidden="true"><div class="main-glass"></div></div>
+    <iframe id="player" title="YouTube Cast" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="offline" id="offline">
+      <div class="offline-label">YOUTUBE CAST</div>
+      <div class="offline-text" id="offline-text">Connecting...</div>
+    </div>
+  </div>
+  <script src="scripts/YouTubeCast.js"></script>
+</body>
+</html>
